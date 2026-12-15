@@ -7,9 +7,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg0:#03101f; --bg1:#05162b; --bg2:#071e33;
-  --card1:rgba(5,49,72,.78); --card2:rgba(5,32,53,.9);
-  --line:rgba(0,205,252,.18); --line2:rgba(0,205,252,.34);
+  --bg0:#03101f; --bg1:#05162b;
+  --card1:rgba(5,49,72,.72); --card2:rgba(4,30,50,.92);
+  --line:rgba(0,205,252,.20); --line2:rgba(0,205,252,.38);
   --blue:#1684FC; --cyan:#00CDFC; --green:#64DE19; --orange:#FF7800; --red:#F35630;
   --txt:#EAF4FF; --txt2:#BEC2C9; --muted:#7F96AD;
 }
@@ -18,150 +18,183 @@ body{
   font-family:"Microsoft YaHei","PingFang SC",-apple-system,"Segoe UI",sans-serif;
   color:var(--txt); font-size:12px; overflow:hidden;
   background:
-    radial-gradient(1200px 600px at 50% -10%, rgba(22,132,252,.16), transparent 70%),
-    radial-gradient(900px 500px at 100% 100%, rgba(0,205,252,.10), transparent 65%),
-    linear-gradient(180deg,#061a30 0%, var(--bg1) 42%, var(--bg0) 100%);
+    radial-gradient(1100px 520px at 50% -12%, rgba(22,132,252,.18), transparent 70%),
+    radial-gradient(760px 420px at 100% 104%, rgba(0,205,252,.10), transparent 65%),
+    linear-gradient(180deg,#061a30 0%, var(--bg1) 45%, var(--bg0) 100%);
   display:flex; flex-direction:column; height:100vh; min-width:1280px;
 }
 body::before{
   content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
   background-image:linear-gradient(rgba(0,205,252,.045) 1px,transparent 1px),
                    linear-gradient(90deg,rgba(0,205,252,.045) 1px,transparent 1px);
-  background-size:44px 44px;
+  background-size:46px 46px;
 }
-/* ---------- 顶栏 ---------- */
-.hd{position:relative; z-index:5; flex:0 0 58px; display:flex; align-items:center; gap:14px;
-  padding:0 16px; border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(5,40,66,.92),rgba(4,22,40,.72))}
-.brand{display:flex; align-items:center; gap:10px; min-width:0}
-.logo{width:30px; height:30px; border-radius:6px; display:grid; place-items:center; font-size:12px; font-weight:700;
-  color:#03101f; background:linear-gradient(135deg,var(--cyan),var(--blue)); box-shadow:0 0 16px rgba(0,205,252,.45)}
-.brand h1{font-size:17px; font-weight:700; letter-spacing:.5px; line-height:1.1}
-.brand p{font-size:10.5px; color:var(--muted); margin-top:2px; letter-spacing:.3px}
-.chips{display:flex; gap:8px; margin-left:8px}
-.chip{display:flex; align-items:baseline; gap:6px; padding:4px 10px; border:1px solid var(--line);
-  border-radius:4px; background:rgba(0,205,252,.06)}
-.chip span{font-size:10.5px; color:var(--muted)}
-.chip b{font-size:14px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; letter-spacing:.3px}
-.hd .sp{flex:1}
+/* ---------- 标题栏 ---------- */
+.hd{position:relative; z-index:5; flex:0 0 54px; display:flex; align-items:center; justify-content:center; gap:16px;
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(6,44,72,.9),rgba(4,22,40,.62))}
+.hd::before,.hd::after{content:""; flex:1 1 auto; height:1px; max-width:none;
+  background:linear-gradient(90deg,transparent,rgba(0,205,252,.55));}
+.hd::after{background:linear-gradient(270deg,transparent,rgba(0,205,252,.55))}
+.hd .ttl{display:flex; align-items:baseline; gap:10px; white-space:nowrap}
+.hd h1{font-size:20px; font-weight:700; letter-spacing:2px;
+  background:linear-gradient(180deg,#FFFFFF,#BFE6FF); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hd .tag{font-size:10.5px; letter-spacing:1px; color:var(--cyan); padding:1px 7px; border:1px solid var(--line2); border-radius:3px}
+/* ---------- 筛选条 ---------- */
+.fbar{position:relative; z-index:4; flex:0 0 44px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  gap:10px; padding:0 16px; border-bottom:1px solid rgba(0,205,252,.10); background:rgba(4,24,42,.55)}
+.fbar .l{justify-self:start; display:flex; align-items:center; gap:8px}
+.fbar .c{justify-self:center; display:flex; align-items:center; gap:8px}
+.fbar .r{justify-self:end; display:flex; align-items:center; gap:12px}
 .seg{display:inline-flex; border:1px solid var(--line2); border-radius:4px; overflow:hidden}
-.seg button{height:26px; padding:0 9px; border:0; background:transparent; color:var(--txt2); font-size:11px;
+.seg button{height:26px; padding:0 10px; border:0; background:transparent; color:var(--txt2); font-size:11.5px;
   cursor:pointer; border-right:1px solid rgba(0,205,252,.14); font-family:inherit}
 .seg button:last-child{border-right:0}
-.seg button.on{background:linear-gradient(180deg,rgba(22,132,252,.95),rgba(22,132,252,.75)); color:#fff}
+.seg button.on{background:linear-gradient(180deg,rgba(22,132,252,.95),rgba(22,132,252,.72)); color:#fff}
+.dat{display:flex; align-items:center; gap:6px; font-size:11px; color:var(--muted)}
+.dat input{height:26px; width:110px; padding:0 7px; font-size:11px; color:var(--txt2); font-family:inherit;
+  background:rgba(4,24,42,.9); border:1px solid var(--line); border-radius:4px; outline:0}
+.dat input::-webkit-calendar-picker-indicator{filter:invert(.7)}
 .sel{position:relative}
-.sel>button{height:26px; min-width:132px; padding:0 24px 0 9px; text-align:left; font-family:inherit; font-size:11.5px;
+.sel>button{height:26px; min-width:128px; padding:0 24px 0 9px; text-align:left; font-family:inherit; font-size:11.5px;
   color:var(--txt); background:rgba(4,26,44,.9); border:1px solid var(--line2); border-radius:4px; cursor:pointer}
-.sel>button::after{content:"▾"; position:absolute; right:9px; top:5px; color:var(--cyan); font-size:10px; pointer-events:none}
-.sel .panel{position:absolute; right:0; top:30px; width:250px; background:#062139; border:1px solid var(--line2);
+.sel>span.cv{position:absolute; right:9px; top:5px; color:var(--cyan); font-size:10px; pointer-events:none}
+.sel .panel{position:absolute; left:0; top:30px; width:250px; background:#062139; border:1px solid var(--line2);
   border-radius:5px; box-shadow:0 16px 40px rgba(0,0,0,.55); padding:8px; z-index:60; display:none}
 .sel.open .panel{display:block}
 .sel .panel input{width:100%; height:26px; padding:0 8px; font-size:11.5px; color:var(--txt);
   background:#04182c; border:1px solid var(--line); border-radius:3px; outline:0; font-family:inherit}
-.sel .list{max-height:210px; overflow-y:auto; margin-top:6px}
+.sel .list{max-height:206px; overflow-y:auto; margin-top:6px}
 .sel .opt{display:flex; align-items:center; gap:7px; padding:5px 6px; border-radius:3px; cursor:pointer; font-size:11.5px; color:var(--txt2)}
 .sel .opt:hover{background:rgba(22,132,252,.16); color:#fff}
 .sel .opt input{width:12px; height:12px; accent-color:var(--cyan)}
 .sel .opt.all{color:#fff; font-weight:600}
-.clock{text-align:right; line-height:1.25}
-.clock b{font-size:14px; font-variant-numeric:tabular-nums; letter-spacing:.4px}
+.clock{text-align:right; line-height:1.2}
+.clock b{font-size:13px; font-variant-numeric:tabular-nums; letter-spacing:.4px}
 .clock span{display:block; font-size:10px; color:var(--muted)}
-.btn{height:26px; padding:0 11px; border-radius:4px; border:1px solid var(--line2); background:rgba(22,132,252,.16);
+.btn{height:26px; padding:0 12px; border-radius:4px; border:1px solid var(--line2); background:rgba(22,132,252,.18);
   color:#DCEBFF; font-size:11.5px; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:6px}
-.btn:hover{background:rgba(22,132,252,.32)}
+.btn:hover{background:rgba(22,132,252,.34)}
 .btn.loading i{display:inline-block; width:10px; height:10px; border-radius:50%; border:1.5px solid rgba(220,235,255,.35);
   border-top-color:var(--cyan); animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* ---------- 主体 ---------- */
+/* ---------- KPI 行 ---------- */
+.kpis{flex:0 0 78px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:10px 14px 0}
+.kpi{position:relative; display:flex; align-items:center; gap:12px; padding:0 14px; border-radius:6px;
+  border:1px solid var(--line); background:linear-gradient(180deg,var(--card1),var(--card2));
+  box-shadow:inset 0 1px 0 rgba(0,205,252,.12), 0 6px 20px rgba(0,0,0,.22)}
+.kpi::after{content:""; position:absolute; left:0; top:0; width:30px; height:2px;
+  background:linear-gradient(90deg,var(--cyan),transparent); border-radius:2px}
+.kpi .ic{width:34px; height:34px; flex:0 0 34px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 40%, rgba(0,205,252,.32), rgba(22,132,252,.10));
+  border:1px solid rgba(0,205,252,.35); box-shadow:0 0 14px rgba(0,205,252,.22) inset}
+.kpi .ic svg{width:17px; height:17px; stroke:var(--cyan); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.kpi .body{display:flex; flex-direction:column; gap:2px; min-width:0}
+.kpi .lb{font-size:11px; color:var(--muted); letter-spacing:.3px}
+.kpi .vl{font-size:22px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; line-height:1.1}
+/* ---------- 三栏 ---------- */
 main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
-  grid-template-columns:312px minmax(0,1fr) 344px; gap:10px; padding:10px 14px 0}
+  grid-template-columns:minmax(0,1fr) minmax(0,1.57fr) minmax(0,1fr); gap:10px; padding:10px 14px 12px}
 .col{display:flex; flex-direction:column; gap:10px; min-height:0}
 .card{position:relative; background:linear-gradient(180deg,var(--card1),var(--card2)); border:1px solid var(--line);
-  border-radius:6px; padding:10px 12px 12px; box-shadow:inset 0 1px 0 rgba(0,205,252,.12), 0 6px 24px rgba(0,0,0,.25);
-  display:flex; flex-direction:column; min-height:0}
-.card::after{content:""; position:absolute; left:0; top:0; width:34px; height:2px;
+  border-radius:6px; padding:9px 12px 11px; display:flex; flex-direction:column; min-height:0;
+  box-shadow:inset 0 1px 0 rgba(0,205,252,.10), 0 6px 22px rgba(0,0,0,.24)}
+.card::after{content:""; position:absolute; left:0; top:0; width:32px; height:2px;
   background:linear-gradient(90deg,var(--cyan),transparent); border-radius:2px}
-.ch{display:flex; align-items:center; gap:8px; margin-bottom:9px}
+.ch{display:flex; align-items:center; gap:8px; margin-bottom:8px; min-height:16px}
 .ch h3{font-size:12.5px; font-weight:600; color:#EAF4FF; display:flex; align-items:center; gap:7px; white-space:nowrap}
 .ch h3::before{content:""; width:3px; height:12px; border-radius:2px; background:linear-gradient(180deg,var(--cyan),var(--blue))}
-.ch .sub{font-size:10.5px; color:var(--muted); margin-left:2px; white-space:nowrap}
+.ch .sub{font-size:10.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .ch .sp{flex:1}
-/* 平台核心数据 */
-.kv4{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px}
-.kv{border:1px solid var(--line); border-radius:5px; padding:7px 9px; background:rgba(3,36,58,.6)}
-.kv .lb{font-size:10.5px; color:var(--muted)}
-.kv .vl{font-size:17px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; margin-top:2px}
-.kv .vl em{font-size:10px; font-style:normal; color:var(--muted); font-weight:400; margin-left:3px}
-.flow{display:flex; flex-direction:column; gap:6px}
-.fr{display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:8px; font-size:11px}
-.fr .nm{color:var(--txt2)}
-.fr .vl{font-size:14px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; text-align:right}
-.fr .mom{font-size:10.5px; text-align:right; font-variant-numeric:tabular-nums}
+/* 核心数据 2 列 */
+.core{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.cv{position:relative; border:1px solid rgba(0,205,252,.16); border-radius:5px; padding:6px 9px 7px; background:rgba(3,36,58,.55)}
+.cv .lb{font-size:10.5px; color:var(--muted)}
+.cv .num{font-size:16px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums; margin-top:1px}
+.cv .mom{position:absolute; right:9px; bottom:7px; font-size:10px; font-variant-numeric:tabular-nums}
+.cv.w2{grid-column:span 2}
 .up{color:var(--green)} .down{color:var(--red)}
-/* 环形图 */
-.donuts{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:10px 8px 8px}
-.dn{display:flex; flex-direction:column; align-items:center; gap:4px; padding:2px}
-.dn .dt{font-size:10.5px; color:var(--muted); text-align:center; white-space:nowrap}
-.dn svg{display:block}
-.dn .pct{font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:-38px; margin-bottom:14px; color:#fff}
-.dn .foot{font-size:10px; color:var(--muted)}
+/* 环形 */
+.dnuts{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding-top:2px}
+.dn{display:flex; flex-direction:column; align-items:center; gap:5px}
+.dn .dt{font-size:10.5px; color:var(--muted); white-space:nowrap}
+.dn .lg{display:flex; flex-direction:column; gap:2px; width:100%; padding:0 2px}
+.dn .lg span{display:flex; align-items:center; gap:5px; font-size:9.5px; color:var(--muted); white-space:nowrap}
+.dn .lg i{width:6px; height:6px; border-radius:50%; flex:0 0 6px}
+/* 横向条 */
+.bars{display:flex; flex-direction:column; gap:3px; flex:1 1 auto; min-height:0; overflow:hidden; justify-content:space-between}
+.bar{display:grid; grid-template-columns:15px minmax(0,1fr) 1.2fr 50px; align-items:center; gap:6px; font-size:10px; line-height:1.1}
+.bar .rk{height:13px; border-radius:3px; background:rgba(22,132,252,.22); color:#9ED8FF; font-size:9px;
+  display:grid; place-items:center; font-variant-numeric:tabular-nums}
+.bar:first-child .rk{background:linear-gradient(180deg,rgba(0,205,252,.85),rgba(22,132,252,.75)); color:#03101f; font-weight:700}
+.bar .nm{color:var(--txt2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar .track{height:6px; border-radius:4px; background:rgba(0,205,252,.09); overflow:hidden}
+.bar .track i{display:block; height:100%; border-radius:4px; width:0; transition:width .55s ease;
+  background:linear-gradient(90deg,rgba(0,205,252,.9),var(--blue)); box-shadow:0 0 8px rgba(0,205,252,.4)}
+.bar:first-child .nm{color:#fff}
+.bar .vl{text-align:right; color:#EAF4FF; font-variant-numeric:tabular-nums}
+.mini .bar{grid-template-columns:14px minmax(0,1fr) 1fr 46px; font-size:9px; line-height:1.05}
+.mini .bar .rk{height:11px; font-size:8px}
+.mini .bar .track{height:5px}
+.mini .bars{gap:1px}
+.bars.mini{gap:0}
 /* 地图 */
 .mapcard{flex:1 1 auto; min-height:0}
-.mapbox{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center}
+.mapbox{position:relative; flex:1 1 auto; min-height:0}
 #map{width:100%; height:100%; display:block}
-#map .prov{fill:rgba(22,132,252,.14); stroke:rgba(0,205,252,.28); stroke-width:.7; transition:fill .25s}
-#map .prov.hot{fill:rgba(0,205,252,.28)}
-#map .pgrid{stroke:rgba(0,205,252,.10); stroke-width:1; stroke-dasharray:3 5}
+#map .prov{fill:rgba(22,132,252,.15); stroke:rgba(0,205,252,.30); stroke-width:.7; transition:fill .25s}
+#map .prov.hot{fill:rgba(0,205,252,.26)}
+#map .pgrid{stroke:rgba(0,205,252,.09); stroke-width:1; stroke-dasharray:3 6}
 .pt{cursor:pointer}
-.pt .halo{animation:pulse 2.6s ease-out infinite}
-@keyframes pulse{0%{opacity:.55; transform:scale(.6)} 70%{opacity:0; transform:scale(1.9)} 100%{opacity:0}}
-.mapLegend{position:absolute; left:4px; bottom:2px; display:flex; align-items:center; gap:8px; font-size:10px; color:var(--muted)}
-.mapLegend i{display:inline-block; border-radius:50%; background:rgba(0,205,252,.55); border:1px solid var(--cyan)}
-/* 趋势双图 */
-.trends{flex:0 0 208px; display:grid; grid-template-columns:1fr 1fr; gap:10px; min-height:0}
-.trends .card{padding:9px 10px 8px}
+.pt .halo{animation:pulse 2.6s ease-out infinite; transform-box:fill-box; transform-origin:center}
+@keyframes pulse{0%{opacity:.6; transform:scale(.55)} 70%{opacity:0; transform:scale(1.75)} 100%{opacity:0}}
+.mapLegend{position:absolute; left:2px; bottom:0; display:flex; align-items:center; gap:6px; font-size:9.5px; color:var(--muted)}
+.mapLegend i{display:inline-block; border-radius:50%; background:rgba(0,205,252,.5); border:1px solid var(--cyan)}
+/* 趋势 */
+.trends{flex:0 0 186px; display:grid; grid-template-columns:1fr 1fr; gap:10px; min-height:0}
+.trends .card{padding:8px 10px 6px}
 .chart{flex:1 1 auto; min-height:0; position:relative}
 .chart svg{width:100%; height:100%; display:block; overflow:visible}
-.axis{fill:#6D869E; font-size:9.5px}
+.axis{fill:#6D869E; font-size:9px}
 /* 右栏 */
-.st{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.st .item{border:1px solid var(--line); border-radius:5px; padding:6px 8px; background:rgba(3,36,58,.55);
-  display:flex; flex-direction:column; gap:3px}
+.st{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.st .item{border:1px solid rgba(0,205,252,.16); border-radius:5px; padding:5px 8px; background:rgba(3,36,58,.55);
+  display:flex; flex-direction:column; gap:2px}
 .st .item .lb{font-size:10.5px; color:var(--muted); display:flex; align-items:center; gap:6px}
 .st .item .lb i{width:6px; height:6px; border-radius:50%; flex:0 0 6px}
-.st .item .vl{font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff}
-.st .item.warn{border-color:rgba(243,86,48,.7); background:rgba(243,86,48,.10); animation:blink 1.1s ease-in-out infinite}
+.st .item .vl{font-size:15.5px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff}
+.st .item.warn{border-color:rgba(243,86,48,.75); background:rgba(243,86,48,.12); animation:blink 1.1s ease-in-out infinite}
 .st .item.warn .vl{color:var(--red)}
-@keyframes blink{0%,100%{box-shadow:0 0 0 rgba(243,86,48,0)} 50%{box-shadow:0 0 16px rgba(243,86,48,.65)}}
-.us{display:flex; flex-direction:column; gap:5px}
-.us .u{display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:6px;
-  padding-bottom:4px; border-bottom:1px dashed rgba(0,205,252,.12)}
-.us .u:last-child{border-bottom:0; padding-bottom:0}
-.us .u .lb{font-size:11px; color:var(--txt2)}
-.us .u .lb em{font-style:normal; color:var(--muted); font-size:10px; margin-left:5px}
-.us .u .vl{font-size:14.5px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff}
-.us .u .vl s{text-decoration:none; font-size:10.5px; font-weight:400; color:var(--cyan); margin-left:5px}
-/* 横向条形 */
-.bars{display:flex; flex-direction:column; gap:2px; flex:1 1 auto; min-height:0; overflow:hidden}
-.bar{display:grid; grid-template-columns:14px 84px 1fr 52px; align-items:center; gap:6px; font-size:10px; line-height:1.15}
-.bar .no{color:var(--muted); text-align:center; font-variant-numeric:tabular-nums}
-.bar .nm{color:var(--txt2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.bar .track{height:6px; border-radius:4px; background:rgba(0,205,252,.10); overflow:hidden}
-.bar .track i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,rgba(0,205,252,.85),var(--blue));
-  box-shadow:0 0 8px rgba(0,205,252,.45); width:0; transition:width .6s ease}
-.bar .vl{text-align:right; color:#EAF4FF; font-variant-numeric:tabular-nums}
-.bar:nth-child(1) .track i{background:linear-gradient(90deg,var(--cyan),var(--blue))}
-.bar:nth-child(1) .nm{color:#fff}
-/* 底部 */
-.bottom{flex:0 0 236px; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:10px 14px 12px; min-height:0}
-.bottom .bars{gap:2px}
-.bottom .bar{grid-template-columns:14px 148px 1fr 54px; font-size:10px}
-/* tooltip */
+@keyframes blink{0%,100%{box-shadow:0 0 0 rgba(243,86,48,0)} 50%{box-shadow:0 0 15px rgba(243,86,48,.6)}}
+.use{display:flex; flex-direction:column; gap:6px}
+.use .top{display:flex; align-items:baseline; gap:8px}
+.use .top span{font-size:10.5px; color:var(--muted)}
+.use .top b{font-size:18px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums}
+.use .rings{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.use .ring{display:flex; align-items:center; gap:6px; border:1px solid rgba(0,205,252,.14); border-radius:5px;
+  padding:4px 6px; background:rgba(3,36,58,.45)}
+.use .ring .txt{display:flex; flex-direction:column; gap:2px; min-width:0}
+.use .ring .txt span{font-size:9.5px; color:var(--muted); white-space:nowrap}
+.use .ring .txt b{font-size:12.5px; color:#fff; font-variant-numeric:tabular-nums}
+.use .ring .txt em{font-style:normal; font-size:10.5px; color:var(--cyan); font-variant-numeric:tabular-nums}
+.use .read{display:flex; align-items:center; gap:9px}
+.use .read .lb{font-size:10.5px; color:var(--muted); white-space:nowrap}
+.use .read .pg{flex:1; height:6px; border-radius:4px; background:rgba(0,205,252,.10); overflow:hidden}
+.use .read .pg i{display:block; height:100%; border-radius:4px; transition:width .55s ease;
+  background:linear-gradient(90deg,rgba(0,205,252,.85),var(--blue))}
+.use .read b{font-size:12px; color:#fff; font-variant-numeric:tabular-nums; min-width:46px; text-align:right}
+.use .tiles{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.use .tile{border:1px solid rgba(0,205,252,.14); border-radius:5px; padding:5px 8px; background:rgba(3,36,58,.45)}
+.use .tile span{display:block; font-size:9.5px; color:var(--muted)}
+.use .tile b{font-size:13px; color:#fff; font-variant-numeric:tabular-nums}
+/* tooltip 卡 */
 #tip{position:fixed; z-index:99; pointer-events:none; opacity:0; transition:opacity .12s;
-  background:rgba(4,22,40,.96); border:1px solid var(--line2); border-radius:4px; padding:6px 9px; font-size:11px;
-  color:#EAF4FF; box-shadow:0 10px 26px rgba(0,0,0,.5); white-space:nowrap}
+  background:rgba(4,22,40,.96); border:1px solid var(--line2); border-radius:6px; padding:7px 10px; font-size:11px;
+  color:#EAF4FF; box-shadow:0 12px 28px rgba(0,0,0,.55); white-space:nowrap; line-height:1.5}
 #tip.on{opacity:1}
 #tip b{color:var(--cyan); font-weight:600}
+#tip u{text-decoration:none; color:#C6E8FF}
+#tip .row{display:flex; gap:8px; justify-content:space-between}
 .fade{animation:fadeUp .5s ease both}
 @keyframes fadeUp{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 </style>
@@ -169,62 +202,75 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 <body>
 
 <header class="hd">
-  <div class="brand">
-    <span class="logo">YH</span>
-    <div>
-      <h1>数据概览</h1>
-      <p>MIIA-AI 集成平台系统概览</p>
-    </div>
+  <div class="ttl">
+    <h1>MIIA-AI 集成平台系统概览</h1>
+    <span class="tag">数据概览</span>
   </div>
-
-  <div class="chips">
-    <div class="chip"><span>总租户数</span><b>200</b></div>
-    <div class="chip"><span>总用户数</span><b>20,000</b></div>
-    <div class="chip"><span>AI工具数量</span><b>81</b></div>
-    <div class="chip"><span>AI厂商数量</span><b>11</b></div>
-  </div>
-
-  <div class="sp"></div>
-
-  <div class="sel" id="instSel">
-    <button type="button" id="instBtn">全部机构</button>
-    <div class="panel">
-      <input id="instQ" placeholder="搜索机构名称" autocomplete="off">
-      <div class="list" id="instList"></div>
-    </div>
-  </div>
-
-  <div class="seg" id="seg">
-    <button data-v="24h" class="on">近24小时</button>
-    <button data-v="today">今日</button>
-    <button data-v="7d">近7天</button>
-    <button data-v="30d">近30天</button>
-    <button data-v="custom">自定义</button>
-  </div>
-
-  <div class="clock"><b id="clockTime">00:00:00</b><span id="clockDate">----</span></div>
-  <button class="btn" id="btnRefresh"><i>↻</i>刷新</button>
 </header>
+
+<div class="fbar">
+  <div class="l">
+    <div class="sel" id="instSel">
+      <button type="button" id="instBtn">全部机构</button><span class="cv">▾</span>
+      <div class="panel">
+        <input id="instQ" placeholder="搜索机构名称" autocomplete="off">
+        <div class="list" id="instList"></div>
+      </div>
+    </div>
+  </div>
+  <div class="c">
+    <div class="seg" id="seg">
+      <button data-v="24h" class="on">近24小时</button>
+      <button data-v="today">今日</button>
+      <button data-v="7d">近7天</button>
+      <button data-v="30d">近30天</button>
+      <button data-v="custom">自定义</button>
+    </div>
+    <div class="dat">
+      <input type="date" id="dFrom"><span>→</span><input type="date" id="dTo">
+    </div>
+  </div>
+  <div class="r">
+    <div class="clock"><b id="clockTime">00:00:00</b><span id="clockDate">----</span></div>
+    <button class="btn" id="btnRefresh"><i>↻</i>刷新数据</button>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+    <div class="body"><span class="lb">总租户数</span><span class="vl">200</span></div>
+  </div>
+  <div class="kpi">
+    <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.4 3.1-6 7-6s7 2.6 7 6"/></svg></span>
+    <div class="body"><span class="lb">总用户数</span><span class="vl">20,000</span></div>
+  </div>
+  <div class="kpi">
+    <span class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+    <div class="body"><span class="lb">AI工具数量</span><span class="vl">81</span></div>
+  </div>
+  <div class="kpi">
+    <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg></span>
+    <div class="body"><span class="lb">AI厂商数量</span><span class="vl">11</span></div>
+  </div>
+</div>
 
 <main>
   <!-- 左栏 -->
   <section class="col">
     <div class="card fade">
-      <div class="ch"><h3>平台核心数据</h3><span class="sub" id="coreRange">近24小时 · 全部机构</span></div>
-      <div class="kv4">
-        <div class="kv"><div class="lb">总患者数（人）</div><div class="vl" id="kPatient">20,000</div></div>
-        <div class="kv"><div class="lb">总检查量（次）</div><div class="vl" id="kStudy">20,000</div></div>
-      </div>
-      <div class="flow" id="flow"></div>
+      <div class="ch"><h3>平台核心数据</h3><span class="sp"></span><span class="sub" id="coreRange">近24小时 · 全部机构</span></div>
+      <div class="core" id="core"></div>
     </div>
 
     <div class="card">
-      <div class="ch"><h3>匹配与计算</h3><span class="sub">悬停查看明细</span></div>
-      <div class="donuts">
-        <div class="dn" id="dnMatch"><div class="dt">数据匹配率</div></div>
-        <div class="dn" id="dnStatus"><div class="dt">计算状态分布</div></div>
-        <div class="dn" id="dnSucc"><div class="dt">计算成功率</div></div>
-      </div>
+      <div class="ch"><h3>匹配与计算</h3><span class="sp"></span><span class="sub">悬停查看明细</span></div>
+      <div class="dnuts" id="dnuts"></div>
+    </div>
+
+    <div class="card" style="flex:1 1 auto">
+      <div class="ch"><h3>AI 工具使用 TOP10</h3><span class="sp"></span><span class="sub">使用次数</span></div>
+      <div class="bars" id="barsTool"></div>
     </div>
   </section>
 
@@ -236,20 +282,18 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
       <div class="mapbox">
         <svg id="map" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid meet"></svg>
         <div class="mapLegend">
-          <span>计算量</span>
-          <i style="width:6px;height:6px"></i><i style="width:10px;height:10px"></i><i style="width:15px;height:15px"></i>
-          <span>小 → 大</span>
+          <span>计算量</span><i style="width:6px;height:6px"></i><i style="width:10px;height:10px"></i><i style="width:15px;height:15px"></i><span>小 → 大</span>
         </div>
       </div>
     </div>
 
     <div class="trends">
       <div class="card">
-        <div class="ch"><h3>数据接收趋势</h3><span class="sub" id="tRecSub">近24小时</span></div>
+        <div class="ch"><h3>数据接收趋势</h3><span class="sp"></span><span class="sub" id="tRecSub">近24小时</span></div>
         <div class="chart" id="chRec"></div>
       </div>
       <div class="card">
-        <div class="ch"><h3>计算成功率趋势</h3><span class="sub" id="tSuccSub">近24小时</span></div>
+        <div class="ch"><h3>计算成功率趋势</h3><span class="sp"></span><span class="sub" id="tSuccSub">近24小时</span></div>
         <div class="chart" id="chSucc"></div>
       </div>
     </div>
@@ -258,32 +302,23 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
   <!-- 右栏 -->
   <section class="col">
     <div class="card fade">
-      <div class="ch"><h3>算法运行状态</h3><span class="sub" id="algoSub">近24小时</span></div>
+      <div class="ch"><h3>算法运行状态</h3><span class="sp"></span><span class="sub" id="algoSub">近24小时</span></div>
       <div class="st" id="algoState"></div>
     </div>
 
     <div class="card">
-      <div class="ch"><h3>AI 工具使用情况</h3><span class="sub" id="useSub">近24小时</span></div>
-      <div class="us" id="aiUse"></div>
+      <div class="ch"><h3>AI 工具使用情况</h3><span class="sp"></span><span class="sub" id="useSub">近24小时</span></div>
+      <div class="use" id="aiUse"></div>
     </div>
 
     <div class="card" style="flex:1 1 auto">
-      <div class="ch"><h3>AI 工具使用 TOP10</h3><span class="sp"></span><span class="sub">使用次数</span></div>
-      <div class="bars" id="barsTool"></div>
+      <div class="ch"><h3>租户检查量 TOP10</h3><span class="sp"></span><span class="sub">检查（Study）</span></div>
+      <div class="bars mini" id="barsStudy" style="flex:0 0 auto"></div>
+      <div class="ch" style="margin:8px 0 6px"><h3>租户计算量 TOP10</h3><span class="sp"></span><span class="sub">AI 计算次数</span></div>
+      <div class="bars mini" id="barsCalc"></div>
     </div>
   </section>
 </main>
-
-<section class="bottom">
-  <div class="card">
-    <div class="ch"><h3>租户检查量 TOP10</h3><span class="sp"></span><span class="sub">单位：检查（Study）</span></div>
-    <div class="bars" id="barsStudy"></div>
-  </div>
-  <div class="card">
-    <div class="ch"><h3>租户计算量 TOP10</h3><span class="sp"></span><span class="sub">单位：AI 计算次数</span></div>
-    <div class="bars" id="barsCalc"></div>
-  </div>
-</section>
 
 <div id="tip"></div>
 
@@ -293,11 +328,10 @@ var CHINA_MAP={"北京市": "M703.9,244.1L706.6,242.7L697.9,241.8L693.9,238.3L69
 
 <script>
 /* ============================================================
-   数据：以「全部机构 · 近24小时」为基准，按筛选条件缩放
+   数据与口径
    ============================================================ */
 var META = { tenants: 200, users: 20000, tools: 81, vendors: 11 };
 
-/* 机构（用于筛选器；数据按机构做确定性扰动） */
 var INSTS = [
   '四川大学华西医院','郑州大学第一附属医院','北京协和医院','复旦大学附属中山医院','中山大学附属第一医院',
   '浙江大学医学院附属第二医院','华中科技大学同济医学院附属协和医院','空军军医大学西京医院','中南大学湘雅医院',
@@ -306,44 +340,36 @@ var INSTS = [
 ];
 
 var RANGE = {
-  '24h':  { label:'近24小时', k:1,      queue:25,  days:1  },
-  'today':{ label:'今日',     k:0.62,   queue:18,  days:1  },
-  '7d':   { label:'近7天',    k:5.4,    queue:63,  days:7  },
-  '30d':  { label:'近30天',   k:21.8,   queue:118, days:30 },
-  'custom':{label:'自定义',   k:12.4,   queue:88,  days:14 }
+  '24h':   { label:'近24小时', k:1,    queue:25 },
+  'today': { label:'今日',     k:0.62, queue:18 },
+  '7d':    { label:'近7天',    k:5.4,  queue:63 },
+  '30d':   { label:'近30天',   k:21.8, queue:118 },
+  'custom':{ label:'自定义',   k:12.4, queue:88 }
 };
 
 var BASE = {
-  received: 1260000,      /* 接收数据 */
-  matchRate: 0.785,       /* 匹配率 */
-  calcSuccess: 892156,
-  calcFail: 12847,
-  aiUse: 456789,
-  aiPositive: 89234,
-  aiNegative: 367555,
-  readRate: 0.86,
-  paidUse: 234567,
-  revenue: 892.2           /* 万元 */
+  received: 1260000, matchRate: 0.785,
+  calcSuccess: 892156, calcFail: 12847,
+  aiUse: 456789, aiPositive: 89234,
+  readRate: 0.86, paidUse: 234567, revenue: 892.2
 };
 
-/* 工具使用 TOP10（近24小时基准） */
 var TOOLS = [
-  ['肺结节检出', 68420], ['骨折检出', 57310], ['肺炎检出', 46880], ['骨龄评估', 39560], ['钙化积分', 33240],
-  ['结直肠息肉', 28910], ['头颅 AIR', 24680], ['脑出血', 21350], ['脑灌注', 18720], ['淋巴结', 15480]
+  ['肺结节检出', 156820], ['骨折检出', 132460], ['肺炎检出', 108330], ['骨龄评估', 94610], ['钙化积分', 78340],
+  ['结直肠息肉', 66920], ['头颅 AIR', 58240], ['脑出血', 49760], ['脑灌注', 43180], ['淋巴结', 36420]
 ];
-/* 租户排行（近24小时基准） */
 var TENANT_STUDY = [
-  ['四川大学华西医院', 6232], ['郑州大学第一附属医院', 2659], ['北京协和医院', 1860], ['复旦大学附属中山医院', 1240],
-  ['中山大学附属第一医院', 971], ['浙江大学医学院附属第二医院', 725], ['华中科技大学同济医学院附属协和医院', 651],
-  ['空军军医大学西京医院', 540], ['中南大学湘雅医院', 498], ['山东大学齐鲁医院', 452]
+  ['四川大学华西医院', 167320], ['郑州大学第一附属医院', 146880], ['北京协和医院', 118450], ['复旦大学附属中山医院', 96820],
+  ['中山大学附属第一医院', 81260], ['浙江大学医学院附属第二医院', 73480], ['华中科技大学同济医学院附属协和医院', 68120],
+  ['空军军医大学西京医院', 59430], ['中南大学湘雅医院', 52870], ['山东大学齐鲁医院', 47160]
 ];
 var TENANT_CALC = [
-  ['四川大学华西医院', 9415], ['郑州大学第一附属医院', 3872], ['北京协和医院', 2906], ['复旦大学附属中山医院', 1840],
-  ['中山大学附属第一医院', 1472], ['浙江大学医学院附属第二医院', 1108], ['华中科技大学同济医学院附属协和医院', 986],
-  ['空军军医大学西京医院', 812], ['中南大学湘雅医院', 742], ['山东大学齐鲁医院', 668]
+  ['四川大学华西医院', 234567], ['郑州大学第一附属医院', 201480], ['北京协和医院', 165720], ['复旦大学附属中山医院', 132940],
+  ['中山大学附属第一医院', 112680], ['浙江大学医学院附属第二医院', 100450], ['华中科技大学同济医学院附属协和医院', 93860],
+  ['空军军医大学西京医院', 81520], ['中南大学湘雅医院', 72940], ['山东大学齐鲁医院', 64830]
 ];
 
-/* 地图散点：城市经纬度 + 相对计算量 */
+/* 地图散点：城市经纬度 + 相对规模 */
 var CITIES = [
   ['北京', 116.41, 39.90, 1.00], ['上海', 121.47, 31.23, .86], ['广州', 113.26, 23.13, .58],
   ['深圳', 114.06, 22.55, .52], ['成都', 104.07, 30.57, .74], ['杭州', 120.16, 30.27, .42],
@@ -361,67 +387,56 @@ function fmtBig(n){
 function rnd(seed){ var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-/* 状态 */
-var S = { range:'24h', insts:[], k:1, days:1 };
+var S = { range:'24h', insts:[], k:1 };
 
 function instFactor(){
   if (!S.insts.length) return 1;
   var sum = 0;
-  S.insts.forEach(function(n, i){ sum += 0.06 + 0.10 * rnd(n.length * 7 + i * 3); });
-  return Math.min(0.55, sum);
+  S.insts.forEach(function(n, i){ sum += 0.05 + 0.09 * rnd(n.length * 7 + i * 3); });
+  return Math.min(0.5, sum);
 }
 
-/* 计算当前口径下的指标 */
 function metrics(){
   var k = S.k, f = instFactor(), kk = k * f;
-  var wob = (S.range === '24h' && !S.insts.length) ? 0 : 1; /* 基准口径不扰动 */
+  var wob = (S.range === '24h' && !S.insts.length) ? 0 : 1;
   var received = BASE.received * kk;
   var matchRate = Math.min(0.96, Math.max(0.5, BASE.matchRate + (rnd(kk * 100) - 0.5) * 0.06 * wob));
-  var matched = received * matchRate;
-  var filtered = received - matched;
+  var matched = received * matchRate, filtered = received - matched;
   var succ = BASE.calcSuccess * kk;
   var fail = BASE.calcFail * kk * (wob ? (0.8 + 0.6 * rnd(kk * 31)) : 1);
   var queue = Math.max(1, Math.round(RANGE[S.range].queue * f));
   var running = Math.max(1, Math.round(73 * k * (0.5 + f * 0.5)));
   var successRate = succ / (succ + fail);
   var use = BASE.aiUse * kk;
-  var pos = use * (BASE.aiPositive / BASE.aiUse);
-  var neg = use - pos;
+  var pos = use * (BASE.aiPositive / BASE.aiUse), neg = use - pos;
   return {
     received: received, matched: matched, filtered: filtered, matchRate: matchRate,
     succ: succ, fail: fail, queue: queue, running: running, successRate: successRate,
     use: use, pos: pos, neg: neg, posRate: pos / use, negRate: neg / use,
     readRate: BASE.readRate + (rnd(kk * 9) - 0.5) * 0.05 * wob,
-    paid: BASE.paidUse * kk,
-    revenue: BASE.revenue * kk,
+    paid: BASE.paidUse * kk, revenue: BASE.revenue * kk,
     patients: 20000 + Math.round(120 * Math.min(6, k)) * wob,
     studies: 20000 + Math.round(80 * Math.min(6, k)) * wob
   };
 }
 
-/* ============================================================
-   顶部：实时时间 / 刷新 / 筛选
-   ============================================================ */
+/* ---------- 顶栏：时钟 / 刷新 / 机构 ---------- */
 function tick(){
-  var d = new Date();
-  var p = function(n){ return n < 10 ? '0' + n : n; };
+  var d = new Date(), p = function(n){ return n < 10 ? '0' + n : n; };
   document.getElementById('clockTime').textContent = p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
   document.getElementById('clockDate').textContent = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 setInterval(tick, 1000); tick();
 
-/* tooltip */
 var TIP = document.getElementById('tip');
 function showTip(html, x, y){
   TIP.innerHTML = html; TIP.classList.add('on');
   var r = TIP.getBoundingClientRect();
-  var left = Math.min(window.innerWidth - r.width - 8, x + 12);
-  var top = Math.max(8, y - r.height - 10);
-  TIP.style.left = left + 'px'; TIP.style.top = top + 'px';
+  TIP.style.left = Math.min(window.innerWidth - r.width - 8, x + 12) + 'px';
+  TIP.style.top = Math.max(8, y - r.height - 10) + 'px';
 }
 function hideTip(){ TIP.classList.remove('on'); }
 
-/* 机构多选：全部机构与单个机构互斥 */
 function renderInstPanel(kw){
   var list = INSTS.filter(function(n){ return !kw || n.indexOf(kw) >= 0; });
   var h = '<label class="opt all"><input type="checkbox" id="optAll"' + (S.insts.length ? '' : ' checked') + '><span>全部机构</span></label>';
@@ -436,15 +451,11 @@ function renderInstPanel(kw){
   };
   [].forEach.call(box.querySelectorAll('[data-inst]'), function(cb){
     cb.onchange = function(){
-      var n = cb.getAttribute('data-inst');
-      var i = S.insts.indexOf(n);
+      var n = cb.getAttribute('data-inst'), i = S.insts.indexOf(n);
       if (cb.checked && i < 0) S.insts.push(n);
       if (!cb.checked && i >= 0) S.insts.splice(i, 1);
       renderInstPanel(document.getElementById('instQ').value.trim()); updateInstBtn(); renderAll();
     };
-  });
-  box.querySelectorAll('.opt').forEach(function(o){
-    o.addEventListener('click', function(e){ if (e.target.tagName !== 'INPUT') e.preventDefault(); });
   });
 }
 function updateInstBtn(){
@@ -467,7 +478,7 @@ document.addEventListener('click', function(e){
     [].forEach.call(document.querySelectorAll('#seg button'), function(x){ x.classList.remove('on'); });
     b.classList.add('on');
     S.range = b.getAttribute('data-v');
-    S.k = RANGE[S.range].k; S.days = RANGE[S.range].days;
+    S.k = RANGE[S.range].k;
     renderAll();
   };
 });
@@ -476,118 +487,131 @@ document.getElementById('btnRefresh').onclick = function(){
   var btn = this;
   if (btn.classList.contains('loading')) return;
   btn.classList.add('loading');
-  btn.querySelector('i').outerHTML = '<i></i>';
   btn.innerHTML = '<i></i>刷新中';
   setTimeout(function(){
     renderAll();
     btn.classList.remove('loading');
-    btn.innerHTML = '<i>↻</i>刷新';
+    btn.innerHTML = '<i>↻</i>刷新数据';
   }, 720);
 };
+
+/* ---------- 日期输入默认（近 24 小时/近 7 天等对应区间） ---------- */
+(function initDates(){
+  var p = function(n){ return n < 10 ? '0' + n : n; };
+  var d = new Date(), to = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  var f = new Date(d.getTime() - 6 * 86400000);
+  document.getElementById('dFrom').value = f.getFullYear() + '-' + p(f.getMonth() + 1) + '-' + p(f.getDate());
+  document.getElementById('dTo').value = to;
+})();
 
 /* ============================================================
    渲染
    ============================================================ */
 function renderCore(m){
-  document.getElementById('coreRange').textContent = RANGE[S.range].label + ' · ' + (S.insts.length ? (S.insts.length === 1 ? S.insts[0] : S.insts.length + ' 家机构') : '全部机构');
-  document.getElementById('kPatient').textContent = fmt(m.patients);
-  document.getElementById('kStudy').textContent = fmt(m.studies);
-
-  var momRec = 12.3 * (S.range === '24h' ? 1 : 1 + (rnd(S.k) - .5) * .3);
-  var momMat = 12.3;
-  var momFil = -2.3;
-  var rows = [
-    ['接收数据', m.received, momRec],
-    ['匹配数据', m.matched, momMat],
-    ['过滤数据', m.filtered, momFil]
+  document.getElementById('coreRange').textContent = RANGE[S.range].label + ' · '
+    + (S.insts.length ? (S.insts.length === 1 ? S.insts[0] : S.insts.length + ' 家机构') : '全部机构');
+  var mom = 12.3, momFil = -2.3;
+  var cells = [
+    ['总患者数（人）', fmt(m.patients), null, false],
+    ['总检查量（次）', fmt(m.studies), null, false],
+    ['接收数据', fmtBig(m.received), [mom, 1], false],
+    ['匹配数据', fmtBig(m.matched), [mom, 1], false],
+    ['过滤数据', fmtBig(m.filtered), [momFil, -1], true]
   ];
-  document.getElementById('flow').innerHTML = rows.map(function(r){
-    var up = r[2] >= 0;
-    return '<div class="fr"><span class="nm">' + r[0] + '</span>'
-      + '<span class="vl" title="' + fmt(r[1]) + ' 条">' + fmtBig(r[1]) + '</span>'
-      + '<span class="mom ' + (up ? 'up' : 'down') + '">' + (up ? '↑' : '↓') + '环比' + (up ? '+' : '') + r[2].toFixed(1) + '%</span></div>';
+  document.getElementById('core').innerHTML = cells.map(function(c){
+    var mo = c[2] ? '<span class="mom ' + (c[2][1] >= 0 ? 'up' : 'down') + '">'
+      + (c[2][1] >= 0 ? '↑' : '↓') + '环比' + (c[2][1] >= 0 ? '+' : '') + c[2][0].toFixed(1) + '%</span>' : '';
+    return '<div class="cv' + (c[3] ? ' w2' : '') + '"><div class="lb">' + c[0] + '</div>'
+      + '<div class="num" title="' + c[1] + '">' + c[1] + '</div>' + mo + '</div>';
   }).join('');
 }
 
-function donut(host, pct, color, tipRows, label){
-  var r = 26, c = 2 * Math.PI * r;
-  var seg = c * pct / 100;
-  host.innerHTML = '<div class="dt">' + label + '</div>'
-    + '<svg width="70" height="70" viewBox="0 0 70 70">'
+function ringSvg(pct, color, size){
+  var r = 26, c = 2 * Math.PI * r, seg = c * pct / 100;
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 70 70">'
     + '<circle cx="35" cy="35" r="' + r + '" fill="none" stroke="rgba(0,205,252,.14)" stroke-width="7"/>'
     + '<circle cx="35" cy="35" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round"'
     + ' stroke-dasharray="' + seg.toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 35 35)"/>'
-    + '<text x="35" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">' + pct.toFixed(1) + '%</text>'
     + '</svg>';
-  host.onmousemove = function(e){ showTip(tipRows, e.clientX, e.clientY); };
-  host.onmouseleave = hideTip;
 }
 
 function renderDonuts(m){
-  donut(document.getElementById('dnMatch'), m.matchRate * 100, 'var(--cyan)',
-    '数据匹配率<br>匹配数据：<b>' + fmt(m.matched) + '</b><br>接收数据：<b>' + fmt(m.received) + '</b><br>占比：<b>'
-    + (m.matchRate * 100).toFixed(1) + '%</b>', '数据匹配率');
-
   var tot = m.succ + m.fail;
   var pSucc = m.succ / tot * 100, pFail = 100 - pSucc;
-  // 计算状态分布：成功 / 失败 双段环
-  (function(){
-    var host = document.getElementById('dnStatus');
-    var r = 26, c = 2 * Math.PI * r;
-    var a = c * pSucc / 100, b = c * pFail / 100;
-    host.innerHTML = '<div class="dt">计算状态分布</div>'
-      + '<svg width="70" height="70" viewBox="0 0 70 70">'
-      + '<circle cx="35" cy="35" r="' + r + '" fill="none" stroke="rgba(0,205,252,.14)" stroke-width="7"/>'
-      + '<circle cx="35" cy="35" r="' + r + '" fill="none" stroke="var(--green)" stroke-width="7"'
-      + ' stroke-dasharray="' + a.toFixed(1) + ' ' + (c - a).toFixed(1) + '" transform="rotate(-90 35 35)"/>'
-      + '<circle cx="35" cy="35" r="' + r + '" fill="none" stroke="var(--red)" stroke-width="7"'
-      + ' stroke-dasharray="' + b.toFixed(1) + ' ' + (c - b).toFixed(1) + '" stroke-dashoffset="' + (-a).toFixed(1) + '"'
-      + ' transform="rotate(-90 35 35)"/>'
-      + '<text x="35" y="39" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">成功 ' + pSucc.toFixed(1) + '%</text>'
-      + '</svg>';
-    host.onmousemove = function(e){
-      showTip('计算成功：<b>' + fmt(m.succ) + '</b>（' + pSucc.toFixed(1) + '%）<br>计算失败：<b>' + fmt(m.fail) + '</b>（'
-        + pFail.toFixed(1) + '%）', e.clientX, e.clientY);
-    };
-    host.onmouseleave = hideTip;
-  })();
-
-  donut(document.getElementById('dnSucc'), m.successRate * 100, 'var(--green)',
-    '计算成功率<br>计算成功：<b>' + fmt(m.succ) + '</b><br>计算失败：<b>' + fmt(m.fail) + '</b><br>成功率：<b>'
-    + (m.successRate * 100).toFixed(1) + '%</b>', '计算成功率');
+  var hosts = document.getElementById('dnuts');
+  var data = [
+    {
+      t: '数据匹配率', v: m.matchRate * 100,
+      svg: '<svg width="74" height="74" viewBox="0 0 70 70">'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="rgba(0,205,252,.14)" stroke-width="7"/>'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="var(--cyan)" stroke-width="7" stroke-linecap="round"'
+        + ' stroke-dasharray="' + (2 * Math.PI * 26 * m.matchRate).toFixed(1) + ' ' + (2 * Math.PI * 26).toFixed(1) + '" transform="rotate(-90 35 35)"/>'
+        + '<text x="35" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">' + (m.matchRate * 100).toFixed(1) + '%</text></svg>',
+      lg: [['未匹配', 'rgba(0,205,252,.22)'], ['匹配成功', 'var(--cyan)']],
+      tip: '数据匹配率<br><div class="row"><span>匹配数据</span><b>' + fmt(m.matched) + '</b></div>'
+         + '<div class="row"><span>接收数据</span><b>' + fmt(m.received) + '</b></div>'
+         + '<div class="row"><span>占比</span><b>' + (m.matchRate * 100).toFixed(1) + '%</b></div>'
+    },
+    {
+      t: '计算状态分布', v: pSucc,
+      svg: '<svg width="74" height="74" viewBox="0 0 70 70">'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="rgba(0,205,252,.14)" stroke-width="7"/>'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="var(--green)" stroke-width="7"'
+        + ' stroke-dasharray="' + (2 * Math.PI * 26 * pSucc / 100).toFixed(1) + ' ' + (2 * Math.PI * 26).toFixed(1) + '" transform="rotate(-90 35 35)"/>'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="var(--red)" stroke-width="7"'
+        + ' stroke-dasharray="' + (2 * Math.PI * 26 * pFail / 100).toFixed(1) + ' ' + (2 * Math.PI * 26).toFixed(1) + '"'
+        + ' stroke-dashoffset="' + (-2 * Math.PI * 26 * pSucc / 100).toFixed(1) + '" transform="rotate(-90 35 35)"/>'
+        + '<text x="35" y="39" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">' + pSucc.toFixed(1) + '%</text></svg>',
+      lg: [['计算成功', 'var(--green)'], ['计算失败', 'var(--red)']],
+      tip: '计算状态分布<br><div class="row"><span>计算成功</span><b>' + fmt(m.succ) + '（' + pSucc.toFixed(1) + '%）</b></div>'
+         + '<div class="row"><span>计算失败</span><b>' + fmt(m.fail) + '（' + pFail.toFixed(1) + '%）</b></div>'
+    },
+    {
+      t: '计算成功率', v: m.successRate * 100,
+      svg: '<svg width="74" height="74" viewBox="0 0 70 70">'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="rgba(0,205,252,.14)" stroke-width="7"/>'
+        + '<circle cx="35" cy="35" r="26" fill="none" stroke="var(--green)" stroke-width="7" stroke-linecap="round"'
+        + ' stroke-dasharray="' + (2 * Math.PI * 26 * m.successRate).toFixed(1) + ' ' + (2 * Math.PI * 26).toFixed(1) + '" transform="rotate(-90 35 35)"/>'
+        + '<text x="35" y="39" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">' + (m.successRate * 100).toFixed(1) + '%</text></svg>',
+      lg: [['计算成功', 'var(--green)'], ['计算失败', 'var(--red)']],
+      tip: '计算成功率<br><div class="row"><span>计算成功</span><b>' + fmt(m.succ) + '</b></div>'
+         + '<div class="row"><span>计算总数</span><b>' + fmt(tot) + '</b></div>'
+         + '<div class="row"><span>成功率</span><b>' + (m.successRate * 100).toFixed(1) + '%</b></div>'
+    }
+  ];
+  hosts.innerHTML = data.map(function(d){
+    return '<div class="dn"><div class="dt">' + d.t + '</div>' + d.svg
+      + '<div class="lg">' + d.lg.map(function(l){ return '<span><i style="background:' + l[1] + '"></i>' + l[0] + '</span>'; }).join('') + '</div></div>';
+  }).join('');
+  [].forEach.call(hosts.querySelectorAll('.dn'), function(el, i){
+    el.onmousemove = function(e){ showTip(data[i].tip, e.clientX, e.clientY); };
+    el.onmouseleave = hideTip;
+  });
 }
 
 /* ---------- 地图 ---------- */
 function renderMap(m){
   var svg = document.getElementById('map');
   var h = '<defs>'
-    + '<radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00CDFC" stop-opacity=".85"/>'
-    + '<stop offset="70%" stop-color="#1684FC" stop-opacity=".25"/><stop offset="100%" stop-color="#1684FC" stop-opacity="0"/></radialGradient>'
-    + '<linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b3f63" stop-opacity=".85"/>'
-    + '<stop offset="100%" stop-color="#04203a" stop-opacity=".9"/></linearGradient>'
+    + '<radialGradient id="pg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#00CDFC" stop-opacity=".9"/>'
+    + '<stop offset="68%" stop-color="#1684FC" stop-opacity=".26"/><stop offset="100%" stop-color="#1684FC" stop-opacity="0"/></radialGradient>'
     + '</defs>';
-  // 网格
   for (var gx = 100; gx < 1000; gx += 100) h += '<line class="pgrid" x1="' + gx + '" y1="0" x2="' + gx + '" y2="640"/>';
   for (var gy = 80; gy < 640; gy += 80) h += '<line class="pgrid" x1="0" y1="' + gy + '" x2="1000" y2="' + gy + '"/>';
-
-  // 省份
   Object.keys(CHINA_MAP).forEach(function(name){
     h += '<path class="prov" d="' + CHINA_MAP[name] + '" data-p="' + esc(name) + '"></path>';
   });
-
-  // 散点
-  var scale = m.running > 0 ? 1 : 1;
   CITIES.forEach(function(c, i){
-    var [nm, lon, lat, w] = c;
-    var x = (lon - 73) / (136 - 73) * 1000;
-    var y = (54.5 - lat) / (54.5 - 18) * 640;
-    var v = m.use * 0.012 * w;
-    var rad = 4 + Math.sqrt(w) * 12;
-    h += '<g class="pt" data-city="' + nm + '" data-v="' + Math.round(v) + '" data-x="' + x + '" data-y="' + y + '">'
-      + '<circle cx="' + x + '" cy="' + y + '" r="' + (rad * 1.5).toFixed(1) + '" fill="rgba(0,205,252,.10)"></circle>'
-      + '<circle class="halo" cx="' + x + '" cy="' + y + '" r="' + rad.toFixed(1) + '" fill="none" stroke="rgba(0,205,252,.55)" stroke-width="1"'
-      + ' style="transform-origin:' + x + 'px ' + y + 'px; animation-delay:' + (i * .18).toFixed(2) + 's"></circle>'
-      + '<circle cx="' + x + '" cy="' + y + '" r="' + rad.toFixed(1) + '" fill="url(#pg)" stroke="#00CDFC" stroke-opacity=".8" stroke-width="1"></circle>'
+    var nm = c[0], lon = c[1], lat = c[2], w = c[3];
+    var x = (lon - 73) / (136 - 73) * 1000, y = (54.5 - lat) / (54.5 - 18) * 640;
+    var rad = 4 + Math.sqrt(w) * 13;
+    var calc = m.use * 0.06 * w, pat = fmt(calc * 0.27);
+    h += '<g class="pt" data-city="' + nm + '" data-calc="' + Math.round(calc) + '" data-pat="' + pat.replace(/,/g, '') + '">'
+      + '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (rad * 1.6).toFixed(1) + '" fill="rgba(0,205,252,.10)"></circle>'
+      + '<circle class="halo" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + rad.toFixed(1)
+      + '" fill="none" stroke="rgba(0,205,252,.6)" stroke-width="1" style="animation-delay:' + (i * .18).toFixed(2) + 's"></circle>'
+      + '<circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + rad.toFixed(1)
+      + '" fill="url(#pg)" stroke="#00CDFC" stroke-opacity=".85" stroke-width="1"></circle>'
       + (w > .5 ? '<text x="' + (x + rad + 5).toFixed(0) + '" y="' + (y + 3).toFixed(0) + '" fill="#BEC2C9" font-size="11">' + nm + '</text>' : '')
       + '</g>';
   });
@@ -595,8 +619,10 @@ function renderMap(m){
 
   [].forEach.call(svg.querySelectorAll('.pt'), function(g){
     g.onmousemove = function(e){
-      var nm = g.getAttribute('data-city'), v = g.getAttribute('data-v');
-      showTip(nm + ' · 租户计算量<br><b>' + fmt(v) + '</b> 次', e.clientX, e.clientY);
+      var nm = g.getAttribute('data-city'), calc = g.getAttribute('data-calc'), pat = g.getAttribute('data-pat');
+      showTip('<u style="font-size:12px;font-weight:600;color:#fff">' + nm + '</u><br>'
+        + '<span style="color:#7F96AD">租户计算量</span> <b>' + fmt(calc) + '</b> 次<br>'
+        + '<span style="color:#7F96AD">患者数</span> <b>' + fmt(pat) + '</b> 人', e.clientX, e.clientY);
     };
     g.onmouseleave = hideTip;
   });
@@ -604,32 +630,33 @@ function renderMap(m){
     p.onmousemove = function(e){ showTip(p.getAttribute('data-p'), e.clientX, e.clientY); };
     p.onmouseleave = hideTip;
   });
-  document.getElementById('mapSub').textContent = '覆盖 ' + META.tenants + ' 家机构 · ' + (S.insts.length ? S.insts.length + ' 家在筛选' : '全平台');
+  document.getElementById('mapSub').textContent = '覆盖 ' + META.tenants + ' 家机构'
+    + (S.insts.length ? ' · ' + S.insts.length + ' 家已筛选' : '');
 }
 
-/* ---------- 折线图 ---------- */
+/* ---------- 折线 ---------- */
 function series(n, kind){
-  var out = [], base = kind === 'succ' ? 96.2 : 42000, seed = S.k * 13 + n;
+  var out = [], seed = S.k * 13 + n;
   for (var i = 0; i < n; i++){
     var v;
     if (kind === 'succ'){
-      v = 96.2 + (rnd(seed + i * 3.1) - .45) * 3.4;
+      v = 96.2 + (rnd(seed + i * 3.1) - .45) * 3.2;
       if (i === Math.floor(n * 0.62)) v = 91.4;
       if (i === Math.floor(n * 0.81)) v = 93.1;
     } else {
       var shape = 0.62 + 0.55 * Math.sin((i / n) * Math.PI * 1.6) + (rnd(seed + i * 2.7) - .5) * .22;
-      var spike = (i === Math.floor(n * 0.58)) ? 1.55 : 1;
-      v = base * shape * spike;
+      var spike = (i === Math.floor(n * 0.58)) ? 1.5 : 1;
+      v = 42000 * shape * spike;
     }
     out.push(Math.max(0, v));
   }
   return out;
 }
 function labels(n){
-  if (S.range === '24h' || S.range === 'today'){
-    return Array.from({length:n}, function(_, i){ var p = function(x){ return x < 10 ? '0' + x : x; }; return p(Math.round(i * 23 / (n - 1))) + ':00'; });
-  }
   var p2 = function(x){ return x < 10 ? '0' + x : x; };
+  if (S.range === '24h' || S.range === 'today'){
+    return Array.from({ length: n }, function(_, i){ return p2(Math.round(i * 23 / (n - 1))) + ':00'; });
+  }
   var arr = [], d = new Date();
   for (var i = n - 1; i >= 0; i--){
     var dt = new Date(d.getTime() - i * 86400000);
@@ -640,12 +667,11 @@ function labels(n){
 function drawLine(host, opts){
   var w = host.clientWidth, hh = host.clientHeight;
   if (!w || !hh) return;
-  var L = 34, R = 8, T = 8, B = 18;
+  var L = 30, R = 8, T = 8, B = 15;
   var iw = w - L - R, ih = hh - T - B;
   var data = opts.data, n = data.length;
-  var min = opts.min, max = opts.max;
-  if (min == null) min = 0;
-  if (max == null) max = Math.max.apply(null, data) * 1.15;
+  var min = opts.min == null ? 0 : opts.min;
+  var max = opts.max == null ? Math.max.apply(null, data) * 1.15 : opts.max;
   var X = function(i){ return L + (n === 1 ? iw / 2 : iw * i / (n - 1)); };
   var Y = function(v){ return T + ih - ih * ((v - min) / (max - min || 1)); };
   var line = data.map(function(v, i){ return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' ');
@@ -654,33 +680,26 @@ function drawLine(host, opts){
   var s = '<defs><linearGradient id="' + uid + '" x1="0" y1="0" x2="0" y2="1">'
     + '<stop offset="0%" stop-color="' + opts.color + '" stop-opacity=".42"/>'
     + '<stop offset="100%" stop-color="' + opts.color + '" stop-opacity="0"/></linearGradient></defs>';
-
-  // Y 轴刻度
   for (var t = 0; t <= 3; t++){
     var v = min + (max - min) * t / 3, yy = Y(v);
     s += '<line x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (w - R) + '" y2="' + yy.toFixed(1) + '" stroke="rgba(0,205,252,.10)"/>';
-    s += '<text class="axis" x="' + (L - 6) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + opts.fmt(v) + '</text>';
+    s += '<text class="axis" x="' + (L - 5) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end">' + opts.fmt(v) + '</text>';
   }
   s += '<path d="' + area + '" fill="url(#' + uid + ')"/>';
   s += '<path d="' + line + '" fill="none" stroke="' + opts.color + '" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
-  // X 轴标签
   var step = Math.max(1, Math.ceil(n / 6));
   for (var i = 0; i < n; i += step){
-    s += '<text class="axis" x="' + X(i).toFixed(1) + '" y="' + (hh - 4) + '" text-anchor="middle">' + opts.labels[i] + '</text>';
+    s += '<text class="axis" x="' + X(i).toFixed(1) + '" y="' + (hh - 3) + '" text-anchor="middle">' + opts.labels[i] + '</text>';
   }
-  // 末点
   s += '<circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(data[n - 1]).toFixed(1) + '" r="3" fill="' + opts.color + '" stroke="#03101f" stroke-width="1.5"/>';
-  // hover 热区
   s += '<line id="' + uid + '_hl" x1="0" y1="' + T + '" x2="0" y2="' + (T + ih) + '" stroke="rgba(0,205,252,.5)" stroke-width="1" stroke-dasharray="3 3" style="opacity:0"/>';
   s += '<rect id="' + uid + '_rt" x="' + L + '" y="' + T + '" width="' + iw + '" height="' + ih + '" fill="transparent"/>';
   host.innerHTML = '<svg width="' + w + '" height="' + hh + '">' + s + '</svg>';
 
-  var rect = host.querySelector('#' + uid + '_rt'), hl = host.querySelector('#' + uid + '_hl');
-  var svgEl = host.querySelector('svg');
+  var rect = host.querySelector('#' + uid + '_rt'), hl = host.querySelector('#' + uid + '_hl'), svgEl = host.querySelector('svg');
   rect.onmousemove = function(e){
     var r = svgEl.getBoundingClientRect();
-    var px = e.clientX - r.left;
-    var idx = Math.max(0, Math.min(n - 1, Math.round((px - L) / iw * (n - 1))));
+    var idx = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - L) / iw * (n - 1))));
     hl.setAttribute('x1', X(idx)); hl.setAttribute('x2', X(idx)); hl.style.opacity = 1;
     showTip(opts.labels[idx] + ' · ' + opts.name + '<br><b>' + opts.tip(data[idx]) + '</b>', e.clientX, e.clientY);
   };
@@ -689,8 +708,9 @@ function drawLine(host, opts){
 
 function renderTrends(m){
   var n = (S.range === '24h' || S.range === 'today') ? 24 : (S.range === '7d' ? 7 : (S.range === '30d' ? 30 : 14));
-  var lb = labels(n);
-  var rec = series(n, 'rec').map(function(v){ return v * instFactor() * (S.range === '24h' ? 1 : (S.range === 'today' ? .62 : S.range === '7d' ? .9 : 1.15)); });
+  var lb = labels(n), f = instFactor();
+  var scale = S.range === '24h' ? 1 : (S.range === 'today' ? .62 : S.range === '7d' ? .9 : 1.15);
+  var rec = series(n, 'rec').map(function(v){ return v * f * scale; });
   var suc = series(n, 'succ');
   document.getElementById('tRecSub').textContent = RANGE[S.range].label;
   document.getElementById('tSuccSub').textContent = RANGE[S.range].label;
@@ -700,8 +720,7 @@ function renderTrends(m){
     tip: function(v){ return fmt(v) + ' 条'; }
   });
   drawLine(document.getElementById('chSucc'), {
-    data: suc, labels: lb, color: 'var(--green)', name: '计算成功率',
-    min: 90, max: 100,
+    data: suc, labels: lb, color: 'var(--green)', name: '计算成功率', min: 90, max: 100,
     fmt: function(v){ return v.toFixed(0) + '%'; },
     tip: function(v){ return v.toFixed(1) + '%'; }
   });
@@ -726,25 +745,37 @@ function renderAlgo(m){
 
 function renderUse(m){
   document.getElementById('useSub').textContent = RANGE[S.range].label;
-  var rows = [
-    ['AI工具使用次数', fmt(m.use), ''],
-    ['AI阳性结果 / 占比', fmt(m.pos), (m.posRate * 100).toFixed(1) + '%'],
-    ['AI阴性结果 / 占比', fmt(m.neg), (m.negRate * 100).toFixed(1) + '%'],
-    ['已阅率', (m.readRate * 100).toFixed(1) + '%', ''],
-    ['付费算法使用次数', fmt(m.paid), ''],
-    ['平台收入', m.revenue.toFixed(1) + ' 万', '']
-  ];
-  document.getElementById('aiUse').innerHTML = rows.map(function(r){
-    return '<div class="u"><div class="lb">' + r[0] + '</div><div class="vl">' + r[1]
-      + (r[2] ? '<s>' + r[2] + '</s>' : '') + '</div></div>';
-  }).join('');
+  var posPct = m.posRate * 100, negPct = m.negRate * 100;
+  var r1 = ringSvg(posPct, 'var(--green)', 46), r2 = ringSvg(negPct, 'var(--orange)', 46);
+  document.getElementById('aiUse').innerHTML =
+      '<div class="top"><span>AI 工具使用次数</span><b>' + fmt(m.use) + '</b></div>'
+    + '<div class="rings">'
+    +   '<div class="ring" data-t="阳性">' + r1 + '<div class="txt"><span>阳性结果 / 占比</span><b>' + fmt(m.pos) + '</b><em>' + posPct.toFixed(1) + '%</em></div></div>'
+    +   '<div class="ring" data-t="阴性">' + r2 + '<div class="txt"><span>阴性结果 / 占比</span><b>' + fmt(m.neg) + '</b><em>' + negPct.toFixed(1) + '%</em></div></div>'
+    + '</div>'
+    + '<div class="read"><span class="lb">已阅率</span><span class="pg"><i style="width:' + (m.readRate * 100).toFixed(1) + '%"></i></span>'
+    +   '<b>' + (m.readRate * 100).toFixed(1) + '%</b></div>'
+    + '<div class="tiles">'
+    +   '<div class="tile"><span>付费算法使用次数</span><b>' + fmt(m.paid) + '</b></div>'
+    +   '<div class="tile"><span>平台收入</span><b>' + m.revenue.toFixed(1) + ' 万</b></div>'
+    + '</div>';
+
+  [].forEach.call(document.querySelectorAll('#aiUse .ring'), function(el){
+    el.onmousemove = function(e){
+      var isPos = el.getAttribute('data-t') === '阳性';
+      showTip((isPos ? '阳性结果' : '阴性结果') + '<br><div class="row"><span>数量</span><b>'
+        + fmt(isPos ? m.pos : m.neg) + '</b></div><div class="row"><span>占比</span><b>'
+        + (isPos ? posPct : negPct).toFixed(1) + '%</b></div>', e.clientX, e.clientY);
+    };
+    el.onmouseleave = hideTip;
+  });
 }
 
 function renderBars(host, rows, factor, tipName){
   var max = rows[0][1] * factor;
   host.innerHTML = rows.map(function(r, i){
     var v = r[1] * factor;
-    return '<div class="bar" title="' + esc(r[0]) + '：' + fmt(v) + '"><span class="no">' + (i + 1) + '</span>'
+    return '<div class="bar" title="' + esc(r[0]) + '：' + fmt(v) + '"><span class="rk">' + (i + 1) + '</span>'
       + '<span class="nm">' + esc(r[0]) + '</span>'
       + '<span class="track"><i style="width:' + (v / max * 100).toFixed(1) + '%"></i></span>'
       + '<span class="vl">' + fmt(v) + '</span></div>';
@@ -758,8 +789,7 @@ function renderBars(host, rows, factor, tipName){
 }
 
 function renderAll(){
-  var m = metrics();
-  var kk = S.k * instFactor();
+  var m = metrics(), kk = S.k * instFactor();
   renderCore(m);
   renderDonuts(m);
   renderMap(m);
@@ -771,12 +801,9 @@ function renderAll(){
   renderBars(document.getElementById('barsCalc'), TENANT_CALC, kk, '计算量');
 }
 
-/* 初始化 */
-S.k = RANGE['24h'].k; S.days = RANGE['24h'].days;
-renderInstPanel('');
-updateInstBtn();
-renderAll();
-window.addEventListener('resize', function(){ var m = metrics(); renderTrends(m); });
+S.k = RANGE['24h'].k;
+renderInstPanel(''); updateInstBtn(); renderAll();
+window.addEventListener('resize', function(){ renderTrends(metrics()); });
 </script>
 </body>
 </html>
