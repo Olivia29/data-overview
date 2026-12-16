@@ -133,9 +133,9 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
   background:linear-gradient(90deg,rgba(0,205,252,.9),var(--blue)); box-shadow:0 0 8px rgba(0,205,252,.4)}
 .bar:first-child .nm{color:#fff}
 .bar .vl{text-align:right; color:#EAF4FF; font-variant-numeric:tabular-nums}
-.mini .bar{grid-template-columns:14px minmax(0,1fr) 1fr 46px; font-size:9px; line-height:1.05}
-.mini .bar .rk{height:11px; font-size:8px}
-.mini .bar .track{height:5px}
+.mini .bar{grid-template-columns:16px minmax(0,1fr) 1fr 50px; font-size:10px; line-height:1.1}
+.mini .bar .rk{height:13px; font-size:9px}
+.mini .bar .track{height:6px}
 .mini .bars{gap:1px}
 .bars.mini{gap:0}
 /* 地图 */
@@ -157,12 +157,12 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 .chart svg{width:100%; height:100%; display:block; overflow:visible}
 .axis{fill:#6D869E; font-size:9px}
 /* 右栏 */
-.st{display:grid; grid-template-columns:1fr 1fr; gap:7px}
-.st .item{border:1px solid rgba(0,205,252,.16); border-radius:5px; padding:5px 8px; background:rgba(3,36,58,.55);
-  display:flex; flex-direction:column; gap:2px}
-.st .item .lb{font-size:10.5px; color:var(--muted); display:flex; align-items:center; gap:6px}
+.st{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.st .item{border:1px solid rgba(0,205,252,.16); border-radius:5px; padding:5px 7px; background:rgba(3,36,58,.55);
+  display:flex; flex-direction:column; gap:3px}
+.st .item .lb{font-size:10px; color:var(--muted); display:flex; align-items:center; gap:4px; white-space:nowrap}
 .st .item .lb i{width:6px; height:6px; border-radius:50%; flex:0 0 6px}
-.st .item .vl{font-size:15.5px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff}
+.st .item .vl{font-size:14.5px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff; white-space:nowrap}
 .st .item.warn{border-color:rgba(243,86,48,.75); background:rgba(243,86,48,.12); animation:blink 1.1s ease-in-out infinite}
 .st .item.warn .vl{color:var(--red)}
 @keyframes blink{0%,100%{box-shadow:0 0 0 rgba(243,86,48,0)} 50%{box-shadow:0 0 15px rgba(243,86,48,.6)}}
@@ -186,6 +186,7 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 .use .tiles{display:grid; grid-template-columns:1fr 1fr; gap:6px}
 .use .tile{border:1px solid rgba(0,205,252,.14); border-radius:5px; padding:5px 8px; background:rgba(3,36,58,.45)}
 .use .tile span{display:block; font-size:9.5px; color:var(--muted)}
+.use .tile.w2{grid-column:span 2; display:flex; align-items:baseline; justify-content:space-between}
 .use .tile b{font-size:13px; color:#fff; font-variant-numeric:tabular-nums}
 /* tooltip 卡 */
 #tip{position:fixed; z-index:99; pointer-events:none; opacity:0; transition:opacity .12s;
@@ -195,6 +196,9 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 #tip b{color:var(--cyan); font-weight:600}
 #tip u{text-decoration:none; color:#C6E8FF}
 #tip .row{display:flex; gap:8px; justify-content:space-between}
+.foot{display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding-top:6px; margin-top:5px;
+  border-top:1px solid rgba(0,205,252,.16); font-size:9.5px; color:var(--muted); white-space:nowrap}
+.foot b{color:#CFE9FF; font-weight:600; font-variant-numeric:tabular-nums}
 .fade{animation:fadeUp .5s ease both}
 @keyframes fadeUp{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
 </style>
@@ -269,7 +273,7 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
     </div>
 
     <div class="card" style="flex:1 1 auto">
-      <div class="ch"><h3>AI 工具使用 TOP10</h3><span class="sp"></span><span class="sub">使用次数</span></div>
+      <div class="ch"><h3>AI 工具使用 TOP10</h3><span class="sp"></span><span class="sub" id="subTool">使用次数</span></div>
       <div class="bars" id="barsTool"></div>
     </div>
   </section>
@@ -312,9 +316,12 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
     </div>
 
     <div class="card" style="flex:1 1 auto">
-      <div class="ch"><h3>租户检查量 TOP10</h3><span class="sp"></span><span class="sub">检查（Study）</span></div>
-      <div class="bars mini" id="barsStudy" style="flex:0 0 auto"></div>
-      <div class="ch" style="margin:8px 0 6px"><h3>租户计算量 TOP10</h3><span class="sp"></span><span class="sub">AI 计算次数</span></div>
+      <div class="ch"><h3>租户检查量 TOP10</h3><span class="sp"></span><span class="sub" id="subStudy">检查（Study）</span></div>
+      <div class="bars mini" id="barsStudy"></div>
+    </div>
+
+    <div class="card" style="flex:1 1 auto">
+      <div class="ch"><h3>租户计算量 TOP10</h3><span class="sp"></span><span class="sub" id="subCalc">AI 计算次数</span></div>
       <div class="bars mini" id="barsCalc"></div>
     </div>
   </section>
@@ -351,22 +358,22 @@ var BASE = {
   received: 1260000, matchRate: 0.785,
   calcSuccess: 892156, calcFail: 12847,
   aiUse: 456789, aiPositive: 89234,
-  readRate: 0.86, paidUse: 234567, revenue: 892.2
+  readRate: 0.86, paidUse: 234567
 };
 
 var TOOLS = [
-  ['肺结节检出', 156820], ['骨折检出', 132460], ['肺炎检出', 108330], ['骨龄评估', 94610], ['钙化积分', 78340],
-  ['结直肠息肉', 66920], ['头颅 AIR', 58240], ['脑出血', 49760], ['脑灌注', 43180], ['淋巴结', 36420]
+  ['肺结节检出', 61170], ['骨折检出', 51660], ['肺炎检出', 42240], ['骨龄评估', 36900], ['钙化积分', 30550],
+  ['结直肠息肉', 26100], ['头颅 AIR', 22710], ['脑出血', 19400], ['脑灌注', 16840], ['淋巴结', 14210]
 ];
 var TENANT_STUDY = [
-  ['四川大学华西医院', 167320], ['郑州大学第一附属医院', 146880], ['北京协和医院', 118450], ['复旦大学附属中山医院', 96820],
-  ['中山大学附属第一医院', 81260], ['浙江大学医学院附属第二医院', 73480], ['华中科技大学同济医学院附属协和医院', 68120],
-  ['空军军医大学西京医院', 59430], ['中南大学湘雅医院', 52870], ['山东大学齐鲁医院', 47160]
+  ['四川大学华西医院', 2340], ['郑州大学第一附属医院', 1986], ['北京协和医院', 1742], ['复旦大学附属中山医院', 1508],
+  ['中山大学附属第一医院', 1286], ['浙江大学医学院附属第二医院', 1104], ['华中科技大学同济医学院附属协和医院', 972],
+  ['空军军医大学西京医院', 846], ['中南大学湘雅医院', 724], ['山东大学齐鲁医院', 612]
 ];
 var TENANT_CALC = [
-  ['四川大学华西医院', 234567], ['郑州大学第一附属医院', 201480], ['北京协和医院', 165720], ['复旦大学附属中山医院', 132940],
-  ['中山大学附属第一医院', 112680], ['浙江大学医学院附属第二医院', 100450], ['华中科技大学同济医学院附属协和医院', 93860],
-  ['空军军医大学西京医院', 81520], ['中南大学湘雅医院', 72940], ['山东大学齐鲁医院', 64830]
+  ['四川大学华西医院', 148620], ['郑州大学第一附属医院', 126480], ['北京协和医院', 104720], ['复旦大学附属中山医院', 84360],
+  ['中山大学附属第一医院', 68240], ['浙江大学医学院附属第二医院', 56880], ['华中科技大学同济医学院附属协和医院', 46320],
+  ['空军军医大学西京医院', 37940], ['中南大学湘雅医院', 29860], ['山东大学齐鲁医院', 23410]
 ];
 
 /* 地图散点：城市经纬度 + 相对规模 */
@@ -414,7 +421,7 @@ function metrics(){
     succ: succ, fail: fail, queue: queue, running: running, successRate: successRate,
     use: use, pos: pos, neg: neg, posRate: pos / use, negRate: neg / use,
     readRate: BASE.readRate + (rnd(kk * 9) - 0.5) * 0.05 * wob,
-    paid: BASE.paidUse * kk, revenue: BASE.revenue * kk,
+    paid: BASE.paidUse * kk,
     patients: 20000 + Math.round(120 * Math.min(6, k)) * wob,
     studies: 20000 + Math.round(80 * Math.min(6, k)) * wob
   };
@@ -756,8 +763,7 @@ function renderUse(m){
     + '<div class="read"><span class="lb">已阅率</span><span class="pg"><i style="width:' + (m.readRate * 100).toFixed(1) + '%"></i></span>'
     +   '<b>' + (m.readRate * 100).toFixed(1) + '%</b></div>'
     + '<div class="tiles">'
-    +   '<div class="tile"><span>付费算法使用次数</span><b>' + fmt(m.paid) + '</b></div>'
-    +   '<div class="tile"><span>平台收入</span><b>' + m.revenue.toFixed(1) + ' 万</b></div>'
+    +   '<div class="tile w2"><span>付费算法使用次数</span><b>' + fmt(m.paid) + '</b></div>'
     + '</div>';
 
   [].forEach.call(document.querySelectorAll('#aiUse .ring'), function(el){
@@ -771,7 +777,7 @@ function renderUse(m){
   });
 }
 
-function renderBars(host, rows, factor, tipName){
+function renderBars(host, rows, factor, tipName, footId, total){
   var max = rows[0][1] * factor;
   host.innerHTML = rows.map(function(r, i){
     var v = r[1] * factor;
@@ -786,6 +792,13 @@ function renderBars(host, rows, factor, tipName){
     };
     el.onmouseleave = hideTip;
   });
+  var sub = document.getElementById(footId);
+  if (sub && total){
+    var sum = rows.reduce(function(a, r){ return a + r[1]; }, 0) * factor;
+    var pct = (sum / total * 100).toFixed(1);
+    sub.textContent = '合计 ' + fmt(sum) + ' · 占 ' + pct + '%';
+    sub.setAttribute('title', 'TOP10 合计 ' + fmt(sum) + '，占整体 ' + pct + '%');
+  }
 }
 
 function renderAll(){
@@ -796,9 +809,9 @@ function renderAll(){
   renderTrends(m);
   renderAlgo(m);
   renderUse(m);
-  renderBars(document.getElementById('barsTool'), TOOLS, kk, '使用次数');
-  renderBars(document.getElementById('barsStudy'), TENANT_STUDY, kk, '检查量');
-  renderBars(document.getElementById('barsCalc'), TENANT_CALC, kk, '计算量');
+  renderBars(document.getElementById('barsTool'), TOOLS, kk, '使用次数', 'subTool', m.use);
+  renderBars(document.getElementById('barsStudy'), TENANT_STUDY, kk, '检查量', 'subStudy', m.studies);
+  renderBars(document.getElementById('barsCalc'), TENANT_CALC, kk, '计算量', 'subCalc', m.succ + m.fail);
 }
 
 S.k = RANGE['24h'].k;
