@@ -98,7 +98,7 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1.57fr) minmax(0,1fr); gap:10px; padding:10px 14px 12px}
 .col{display:flex; flex-direction:column; gap:10px; min-height:0}
 .card{position:relative; background:linear-gradient(180deg,var(--card1),var(--card2)); border:1px solid var(--line);
-  border-radius:6px; padding:9px 12px 11px; display:flex; flex-direction:column; min-height:0;
+  border-radius:6px; padding:10px 14px 12px; display:flex; flex-direction:column; min-height:0;
   box-shadow:inset 0 1px 0 rgba(0,205,252,.10), 0 6px 22px rgba(0,0,0,.24)}
 .card::after{content:""; position:absolute; left:0; top:0; width:32px; height:2px;
   background:linear-gradient(90deg,var(--cyan),transparent); border-radius:2px}
@@ -134,8 +134,8 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
   background:linear-gradient(90deg,rgba(0,205,252,.9),var(--blue)); box-shadow:0 0 8px rgba(0,205,252,.4)}
 .bar:first-child .nm{color:#fff}
 .bar .vl{text-align:right; color:#EAF4FF; font-variant-numeric:tabular-nums}
-.mini .bar{grid-template-columns:16px minmax(0,1fr) 1fr 50px; font-size:10px; line-height:1.1}
-.mini .bar .rk{height:13px; font-size:9px}
+.mini .bar{grid-template-columns:17px minmax(0,1fr) 1.15fr 52px; font-size:10.5px; line-height:1.15}
+.mini .bar .rk{height:15px; font-size:9.5px}
 .mini .bar .track{height:6px}
 .mini .bars{gap:1px}
 .bars.mini{gap:0}
@@ -158,22 +158,21 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 .chart svg{width:100%; height:100%; display:block; overflow:visible}
 .axis{fill:#6D869E; font-size:9px}
 /* 右栏 */
-.st{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
-.st .item{border:1px solid rgba(0,205,252,.16); border-radius:5px; padding:5px 7px; background:rgba(3,36,58,.55);
-  display:flex; flex-direction:column; gap:3px}
-.st .item .lb{font-size:10px; color:var(--muted); display:flex; align-items:center; gap:4px; white-space:nowrap}
+.st{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.st .item{border:1px solid rgba(0,205,252,.16); border-radius:6px; padding:8px 10px; background:rgba(3,36,58,.42);
+  display:flex; flex-direction:column; gap:4px}
+.st .item .lb{font-size:10.5px; color:var(--muted); display:flex; align-items:center; gap:5px; white-space:nowrap}
 .st .item .lb i{width:6px; height:6px; border-radius:50%; flex:0 0 6px}
-.st .item .vl{font-size:14.5px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff; white-space:nowrap}
+.st .item .vl{font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; color:#fff; white-space:nowrap}
 .st .item.warn{border-color:rgba(243,86,48,.75); background:rgba(243,86,48,.12); animation:blink 1.1s ease-in-out infinite}
 .st .item.warn .vl{color:var(--red)}
 @keyframes blink{0%,100%{box-shadow:0 0 0 rgba(243,86,48,0)} 50%{box-shadow:0 0 15px rgba(243,86,48,.6)}}
-.use{display:flex; flex-direction:column; gap:6px}
+.use{display:flex; flex-direction:column; gap:10px}
 .use .top{display:flex; align-items:baseline; gap:8px}
 .use .top span{font-size:10.5px; color:var(--muted)}
 .use .top b{font-size:18px; font-weight:600; color:#fff; font-variant-numeric:tabular-nums}
-.use .rings{display:grid; grid-template-columns:1fr 1fr; gap:6px}
-.use .ring{display:flex; align-items:center; gap:6px; border:1px solid rgba(0,205,252,.14); border-radius:5px;
-  padding:4px 6px; background:rgba(3,36,58,.45)}
+.use .rings{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.use .ring{display:flex; align-items:center; gap:8px; padding:0}
 .use .ring .txt{display:flex; flex-direction:column; gap:2px; min-width:0}
 .use .ring .txt span{font-size:9.5px; color:var(--muted); white-space:nowrap}
 .use .ring .txt b{font-size:12.5px; color:#fff; font-variant-numeric:tabular-nums}
@@ -184,10 +183,10 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 .use .read .pg i{display:block; height:100%; border-radius:4px; transition:width .55s ease;
   background:linear-gradient(90deg,rgba(0,205,252,.85),var(--blue))}
 .use .read b{font-size:12px; color:#fff; font-variant-numeric:tabular-nums; min-width:46px; text-align:right}
-.use .tiles{display:grid; grid-template-columns:1fr 1fr; gap:6px}
-.use .tile{border:1px solid rgba(0,205,252,.14); border-radius:5px; padding:5px 8px; background:rgba(3,36,58,.45)}
-.use .tile span{display:block; font-size:9.5px; color:var(--muted)}
-.use .tile.w2{grid-column:span 2; display:flex; align-items:baseline; justify-content:space-between}
+.use .tiles{display:grid; grid-template-columns:1fr; gap:6px}
+.use .tile{border-top:1px solid rgba(0,205,252,.14); border-radius:0; padding:7px 0 0; background:transparent}
+.use .tile span{display:block; font-size:10.5px; color:var(--muted)}
+.use .tile.w2{display:flex; align-items:baseline; justify-content:space-between}
 .use .tile b{font-size:13px; color:#fff; font-variant-numeric:tabular-nums}
 /* tooltip 卡 */
 #tip{position:fixed; z-index:99; pointer-events:none; opacity:0; transition:opacity .12s;
@@ -197,6 +196,11 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
 #tip b{color:var(--cyan); font-weight:600}
 #tip u{text-decoration:none; color:#C6E8FF}
 #tip .row{display:flex; gap:8px; justify-content:space-between}
+.tabs{display:inline-flex; border:1px solid var(--line2); border-radius:4px; overflow:hidden}
+.tabs button{height:20px; padding:0 10px; border:0; border-right:1px solid rgba(0,205,252,.14); background:transparent;
+  color:var(--txt2); font-size:10.5px; font-family:inherit; cursor:pointer}
+.tabs button:last-child{border-right:0}
+.tabs button.on{background:linear-gradient(180deg,rgba(22,132,252,.95),rgba(22,132,252,.7)); color:#fff}
 .foot{display:flex; align-items:baseline; justify-content:space-between; gap:6px; padding-top:6px; margin-top:5px;
   border-top:1px solid rgba(0,205,252,.16); font-size:9.5px; color:var(--muted); white-space:nowrap}
 .foot b{color:#CFE9FF; font-weight:600; font-variant-numeric:tabular-nums}
@@ -317,13 +321,11 @@ main{position:relative; z-index:2; flex:1 1 auto; min-height:0; display:grid;
     </div>
 
     <div class="card" style="flex:1 1 auto">
-      <div class="ch"><h3>租户检查量 TOP10</h3><span class="sp"></span><span class="sub" id="subStudy">检查（Study）</span></div>
-      <div class="bars mini" id="barsStudy"></div>
-    </div>
-
-    <div class="card" style="flex:1 1 auto">
-      <div class="ch"><h3>租户计算量 TOP10</h3><span class="sp"></span><span class="sub" id="subCalc">AI 计算次数</span></div>
-      <div class="bars mini" id="barsCalc"></div>
+      <div class="ch"><h3>租户排行 TOP10</h3><span class="sp"></span>
+        <div class="tabs" id="rankTabs"><button type="button" data-m="study" class="on">检查量</button><button type="button" data-m="calc">计算量</button></div>
+      </div>
+      <div class="bars mini" id="barsRank"></div>
+      <div class="foot" id="rankFoot"></div>
     </div>
   </section>
 </main>
@@ -395,7 +397,7 @@ function fmtBig(n){
 function rnd(seed){ var x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-var S = { range:'24h', insts:[], k:1 };
+var S = { range:'24h', insts:[], k:1, rank:'study' };
 
 function instFactor(){
   if (!S.insts.length) return 1;
@@ -754,7 +756,7 @@ function renderAlgo(m){
 function renderUse(m){
   document.getElementById('useSub').textContent = RANGE[S.range].label;
   var posPct = m.posRate * 100, negPct = m.negRate * 100;
-  var r1 = ringSvg(posPct, 'var(--green)', 46), r2 = ringSvg(negPct, 'var(--orange)', 46);
+  var r1 = ringSvg(posPct, 'var(--green)', 52), r2 = ringSvg(negPct, 'var(--orange)', 52);
   document.getElementById('aiUse').innerHTML =
       '<div class="top"><span>AI 工具使用次数</span><b>' + fmt(m.use) + '</b></div>'
     + '<div class="rings">'
@@ -802,6 +804,22 @@ function renderBars(host, rows, factor, tipName, footId, total){
   }
 }
 
+function renderRank(m){
+  var kk = S.k * instFactor();
+  var isStudy = S.rank === 'study';
+  var rows = isStudy ? TENANT_STUDY : TENANT_CALC;
+  var total = isStudy ? m.studies : (m.succ + m.fail);
+  var host = document.getElementById('barsRank');
+  renderBars(host, rows, kk, isStudy ? '检查量' : '计算量');
+  var sum = rows.reduce(function(a, r){ return a + r[1]; }, 0) * kk;
+  var pct = total ? sum / total * 100 : 0;
+  document.getElementById('rankFoot').innerHTML = '<span>TOP10 合计</span><span><b>' + fmt(sum) + '</b> · 占'
+    + (isStudy ? '总检查量 ' : '计算总量 ') + pct.toFixed(1) + '%</span>';
+  [].forEach.call(document.querySelectorAll('#rankTabs button'), function(b){
+    b.classList.toggle('on', b.getAttribute('data-m') === S.rank);
+  });
+}
+
 function renderAll(){
   var m = metrics(), kk = S.k * instFactor();
   renderCore(m);
@@ -810,10 +828,13 @@ function renderAll(){
   renderTrends(m);
   renderAlgo(m);
   renderUse(m);
+  renderRank(m);
   renderBars(document.getElementById('barsTool'), TOOLS, kk, '使用次数', 'subTool', m.use);
-  renderBars(document.getElementById('barsStudy'), TENANT_STUDY, kk, '检查量', 'subStudy', m.studies);
-  renderBars(document.getElementById('barsCalc'), TENANT_CALC, kk, '计算量', 'subCalc', m.succ + m.fail);
 }
+
+[].forEach.call(document.querySelectorAll('#rankTabs button'), function(b){
+  b.onclick = function(){ S.rank = b.getAttribute('data-m'); renderRank(metrics()); };
+});
 
 S.k = RANGE['24h'].k;
 renderInstPanel(''); updateInstBtn(); renderAll();
